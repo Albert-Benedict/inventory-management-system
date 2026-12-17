@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Items extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'category_id',
+    ];
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(ItemCategories::class, 'category_id', 'id');
+    }
+
+    public function detail(): HasOne
+    {
+        return $this->hasOne(ItemDetails::class, 'item_id', 'id');
+    }
+
+    public function warehouses(): HasMany
+    {
+        return $this->hasMany(WarehouseItem::class, 'item_id', 'id');
+    }
+}
